@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4940271b05682e9458ccd2455b4732d5, type: 3}
+  m_Name: Stroika
+  m_EditorClassIdentifier: Assembly-CSharp::Work
+  _duration: 5
+  _stamina: 30
+  _depress: 8
+  _health: 0
+  _name: "\u0421\u0442\u0440\u043E\u0439\u043A\u0430"
+  PositiveChance: 0
+  PositiveList: []
+  NegativeChance: 0
+  NegativeList: []
+  _money: 80
+  _colvoForFine: 3
+  myBehavior: {fileID: 11400000, guid: 6a96cf68df8709d4dbd6170916c28c3e, type: 2}
