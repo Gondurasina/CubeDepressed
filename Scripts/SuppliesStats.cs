@@ -1,12 +1,12 @@
 using TMPro;
 using UnityEngine;
 
-public class SuppliesStats : MonoBehaviour
+public class SuppliesStats : OnDayEndClass
 {
     [SerializeField] private int _count, _maxCount, _bustStamina;
     [SerializeField] float _price;
     [SerializeField] private TextMeshProUGUI _countText, _bustStaminaText;
-
+    [SerializeField] private GameCotroller _cotroller;
 
     private void Start()
     {
@@ -45,5 +45,18 @@ public class SuppliesStats : MonoBehaviour
         SetStats();
 
 
+    }
+
+    public override void OnDayEnd()
+    {
+        float buySupplies = (_maxCount - _count) * _price;
+        if (buySupplies < _cotroller._money.Value)
+        {
+            if(_cotroller._money.Value > buySupplies)
+                _cotroller._money.Value -= buySupplies;
+            Debug.Log(_cotroller._money.Value);
+        }
+        _count = _maxCount;
+        _countText.text = $"{_count} / {_maxCount}";
     }
 }

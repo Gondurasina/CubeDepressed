@@ -30,7 +30,7 @@ public class TaskWindow : OnDayEndClass, IWork
     }
     public Work GetWork() { return _myWork; }
 
-    public override void UpdateStats(float stamina, float depress)
+    public void UpdateStats(float stamina, float depress)
     {
         _depressValue.text = depress.ToString();
         _staminaValue.text = stamina.ToString();

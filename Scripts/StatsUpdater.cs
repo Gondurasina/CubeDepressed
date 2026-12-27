@@ -19,10 +19,9 @@ public class StatsUpdater : MonoBehaviour
     }
     private void UpdateText(float newValue)
     {
-
-        if(_bg != null)
+        _text.text = newValue.ToString();
+        if (_bg != null)
         {
-            _text.text = newValue.ToString();
             _bGAnimtionBar?.StartAnimation(newValue / 100f, _bg);
         }
 

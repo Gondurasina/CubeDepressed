@@ -36,10 +36,6 @@ public class FriendsCart :  OnDayEndClass
         return (float.Parse(_friendBustDepressed.text), float.Parse(_friendBustHealth.text), float.Parse(_friendBustStamina.text), _myFriend);
     }
 
-    public override void UpdateStats(float stamina, float depress)
-    {
-        
-    }
     public void Updatetatus()
     {
         _friendDescription.text = CanUse ? "can go for a walk" : "tired";

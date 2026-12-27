@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using UnityEngine;
 using static UnityEditor.Experimental.GraphView.GraphView;
 using static UnityEngine.LowLevelPhysics2D.PhysicsLayers;
@@ -7,7 +8,6 @@ public class CameraWatch : MonoBehaviour
 {
     [SerializeField] private Clue _clue;
     [SerializeField] private string _layerName;
-    [SerializeField] private MoveCube _moveCube;
     private int layer;
     private Camera _camera;
     private Vector3 _defPosition;
@@ -85,7 +85,6 @@ public class CameraWatch : MonoBehaviour
 
             if (layer < 0) return;
             _camera.cullingMask &= ~(1 << layer);
-            _moveCube.enabled = false;
         }
         else
         {
@@ -97,8 +96,22 @@ public class CameraWatch : MonoBehaviour
             if (layer < 0) return;
 
             _camera.cullingMask |= (1 << layer);
-            _moveCube.enabled = true;
         }
         
+    }
+
+    internal void UnFocus()
+    {
+        if(CameraFocus)
+        {
+            _camera.transform.DOComplete();
+            _camera.transform.DOLocalMove(_defPosition, 1f);
+            _camera.transform.DOLocalRotate(new Vector3(0, 0, 0), 1f);
+            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.visible = true;
+            if (layer < 0) return;
+            _camera.cullingMask |= (1 << layer);
+            CameraFocus = false;
+        }
     }
 }
